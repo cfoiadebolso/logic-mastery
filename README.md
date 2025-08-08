@@ -1,39 +1,98 @@
-This is a [Next.js](https://nextjs.org) project.
+# Logic Mastery 🤖
 
-## Getting Started
+Uma aplicação educativa interativa para aprendizado de lógica matemática com sistema de gamificação e **IA Generativa Real** (OpenAI GPT).
 
-First, create `.env.local` with the Supabase variables and run the development server:
+## 🚀 Funcionalidades
 
-Create `.env.local` and set:
+### Core Features
+- **Sistema de Exercícios**: Questões organizadas por níveis (Básico, Intermediário, Avançado)
+- **Gamificação**: Sistema de pontuação, precisão, sequências e badges
+- **Interface Moderna**: Design responsivo com animações suaves
 
+### 🤖 IA Generativa (NEW!)
+- **Geração Dinâmica de Questões**: LLM cria questões únicas baseadas no desempenho
+- **Recomendações Inteligentes**: Sugestões personalizadas em tempo real
+- **Feedback Educativo Personalizado**: Explicações adaptadas ao estilo de aprendizado
+- **Sistema Adaptativo**: Ajuste automático de dificuldade
+- **Fallback Inteligente**: Funciona offline com templates locais
+
+## 🛠 Tecnologias
+
+- **Frontend**: Next.js 14, React 18, TypeScript
+- **Styling**: Tailwind CSS, Framer Motion, Shadcn/ui
+- **IA**: OpenAI GPT-3.5-turbo API
+- **Backend**: Next.js API Routes
+
+## ⚙️ Configuração
+
+### 1. Instalação
+```bash
+git clone <repo>
+cd logic-mastery
+npm install
 ```
-NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+
+### 2. Configuração da IA (Opcional)
+```bash
+# Copie o arquivo de exemplo
+cp .env.example .env.local
+
+# Adicione sua chave da OpenAI
+OPENAI_API_KEY=sk-your-key-here
 ```
 
-Then:
-
+### 3. Execução
 ```bash
 npm run dev
+# Acesse: http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📁 Estrutura do Projeto
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├── app/
+│   ├── api/                    # APIs de IA
+│   │   ├── generate-question/   # Geração de questões
+│   │   ├── generate-recommendation/ # Recomendações
+│   │   └── generate-feedback/   # Feedback personalizado
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── ui/
+│   └── LogicSaaSApp.tsx        # Componente principal com IA
+└── lib/
+    └── utils.ts
+```
 
-Health-check route is available at `/api/healthz`.
+## 🤖 Como Funciona a IA
 
-## Learn More
+1. **Análise de Performance**: Sistema monitora precisão, sequências e tópicos fracos
+2. **Geração Adaptativa**: LLM cria questões focadas nas dificuldades do usuário
+3. **Feedback Inteligente**: Explicações personalizadas baseadas no estilo de aprendizado
+4. **Recomendações**: Sugestões motivacionais e educativas em tempo real
 
-To learn more about Next.js, take a look at the following resources:
+## 🔧 Configuração Avançada
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Variáveis de Ambiente
+```env
+OPENAI_API_KEY=sk-your-key-here
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Personalização da IA
+- Modifique os prompts nas APIs para ajustar o comportamento
+- Ajuste `temperature` e `max_tokens` conforme necessário
+- Implemente outros modelos (GPT-4, Claude, etc.)
 
-## Deploy on Vercel
+## 📊 Métricas e Analytics
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Precisão em tempo real
+- Análise de tópicos fracos
+- Sistema de conquistas
+- Adaptação automática de dificuldade
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+**Nota**: A aplicação funciona completamente sem API key, usando templates locais como fallback.
